@@ -4,12 +4,12 @@ import utils.readInput
 
 object Task03 : Task {
     private val treeSet = parseInput()
-    private val size = maxOf(treeSet.maxOf { it.first }, treeSet.maxOf { it.second })
+    private val maxVal = treeSet.last().second
 
     override fun partA(): Int {
         var count = 0
         treeSet.forEach { tree ->
-            repeat(size) { index ->
+            repeat(maxVal) { index ->
                 val expandBy = index + 1
                 if (tree.expand(expandBy).isValidSquare()) {
                     count++
@@ -21,8 +21,8 @@ object Task03 : Task {
 
     override fun partB(): Int {
         var count = 0
-        for (x in 0..size) for (y in 0..size) {
-            repeat(size) { index ->
+        for (x in 0..maxVal) for (y in 0..maxVal) {
+            repeat(maxVal) { index ->
                 val expandBy = index + 1
                 val expanded = Pair(x, y).expand(expandBy)
                 if (expanded.isValidSquare()) {
