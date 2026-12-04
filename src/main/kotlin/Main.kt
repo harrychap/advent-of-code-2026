@@ -1,20 +1,20 @@
 import tasks.Task01
 import tasks.Task02
 import tasks.Task03
+import tasks.Task04
+import utils.timed
+
+private val tasks = listOf(Task01, Task02, Task03, Task04)
 
 fun main() {
-    println("TASK 1")
-    println(Task01.partA())
-    println(Task01.partB())
-    println("")
+    tasks.forEach { task ->
+        println(task.javaClass)
 
-    println("TASK 2")
-    println(Task02.partA())
-    println(Task02.partB())
-    println("")
+        val partA = timed { task.partA() }
+        val partB = timed { task.partB() }
 
-    println("TASK 3")
-    println(Task03.partA())
-    println(Task03.partB())
-    println("")
+        println("part A: ${partA.value}  (${partA.duration})")
+        println("part B: ${partB.value}  (${partB.duration})")
+        println("")
+    }
 }
